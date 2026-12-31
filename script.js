@@ -2,15 +2,15 @@
 
 const memories = {
     left: {
-        title: "İki Güzel Yıl ❤️",
+        title: "İki Güzel Ay ❤️",
         date: "",
-        letter: `İki yıl olmuş bile… Zamanın seninle nasıl geçtiğini bazen anlamıyorum. Kısa bir zaman gibi görünse de bu iki yılda hayatıma kattığın güzel şeyler benim için çok kıymetli oldu. Seninle gülmek, konuşmak, bazen hiçbir şey yapmadan vakit geçirmek bile güzel...`
+        letter: `İki ay olmuş bile… Zamanın seninle nasıl geçtiğini bazen anlamıyorum. Kısa bir zaman gibi görünse de bu iki ayda hayatıma kattığın güzel şeyler benim için çok kıymetli oldu. Seninle gülmek, konuşmak, bazen hiçbir şey yapmadan vakit geçirmek bile güzel...`
     },
 
     right: {
         title: "Nice Güzel Yıllara ❤️",
         date: "",
-        letter: `Her şeyin hep güzel ve kolay olmasını beklemiyorum ama birbirimize iyi geldiğimiz, birbirimizi anlamaya çalıştığımız ve birlikte güzel anılar biriktirdiğimiz nice yıllarımız olsun istiyorum.
+        letter: `Her şeyin hep güzel ve kolay olmasını beklemiyorum ama birbirimize iyi geldiğimiz, birbirimizi anlamaya çalıştığımız ve birlikte güzel anılar biriktirdiğimiz nice aylarımız olsun istiyorum.
 
 İyi ki yollarımız kesişmiş, iyi ki hayatımdasın. Daha birlikte yaşayacağımız çok güzel zamanlar olsun.
 
