@@ -1,0 +1,672 @@
+
+/* GENEL TASARIM */
+
+:root {
+    --orman: #071b15;
+    --yesil: #17472e;
+    --altin: #d8b568;
+    --krem: #f5eddf;
+    --bordo: #a52b32;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--krem);
+    font-family: 'Montserrat', sans-serif;
+    background:
+        radial-gradient(ellipse at 50% 40%, #19402c, transparent 55%),
+        var(--orman);
+}
+
+.background-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        circle at center,
+        rgba(216,181,104,.12),
+        transparent 65%
+    );
+}
+
+#snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 20;
+}
+
+/* ANA SAYFA */
+
+.christmas-page {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    padding: 45px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* BAŞLIK */
+
+.hero {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.eyebrow {
+    color: var(--altin);
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.hero h1 {
+    margin-top: 15px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 7vw, 80px);
+    font-weight: 400;
+    line-height: 1;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--altin);
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.1em;
+}
+
+.hero-description {
+    margin-top: 15px;
+    color: #c5c8bc;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* AĞAÇ VE FOTOĞRAFLAR */
+
+.christmas-scene {
+    position: relative;
+    isolation: isolate;
+    width: min(1100px, 100%);
+    min-height: 670px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.polaroid {
+    position: absolute;
+    z-index: 1;
+    width: clamp(170px, 21vw, 245px);
+    padding: 11px 11px 20px;
+    border: none;
+    background: #f7f3e9;
+    color: #334b39;
+    cursor: pointer;
+    box-shadow: 0 18px 40px #0006;
+    transition: .4s ease;
+}
+
+.polaroid-left {
+    left: 5%;
+    top: 17%;
+    transform: rotate(-9deg);
+}
+
+.polaroid-right {
+    right: 5%;
+    top: 17%;
+    transform: rotate(9deg);
+}
+
+.polaroid-left:hover {
+    transform: rotate(-3deg) translateY(-10px) scale(1.05);
+    z-index: 6;
+}
+
+.polaroid-right:hover {
+    transform: rotate(3deg) translateY(-10px) scale(1.05);
+    z-index: 6;
+}
+
+.photo-frame {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: #e7e0d3;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.polaroid-caption {
+    display: block;
+    margin-top: 12px;
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 22px;
+}
+
+/* YILBAŞI AĞACI */
+
+.tree-container {
+    position: relative;
+    z-index: 3;
+    width: min(540px, 52vw);
+    height: 620px;
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.tree-light-glow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(
+        ellipse,
+        rgba(218,184,105,.2),
+        transparent 70%
+    );
+    filter: blur(35px);
+}
+
+.tree-star {
+    position: absolute;
+    z-index: 8;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #f8d979;
+    font-size: 65px;
+    text-shadow: 0 0 12px #ffe7a0, 0 0 35px #e5b84f;
+    animation: yildizParilti 3s infinite ease-in-out;
+}
+
+@keyframes yildizParilti {
+    50% {
+        filter: brightness(1.5);
+    }
+}
+
+.christmas-tree {
+    position: absolute;
+    top: 65px;
+    width: 100%;
+    height: 510px;
+    filter: drop-shadow(0 15px 18px #0005);
+}
+
+.tree-layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left-style: solid;
+    border-right-style: solid;
+    border-bottom-style: solid;
+    border-bottom-color: var(--yesil);
+}
+
+.tree-layer-1 {
+    top: 0;
+    border-left-width: 75px;
+    border-right-width: 75px;
+    border-bottom-width: 150px;
+    border-bottom-color: #28623b;
+}
+
+.tree-layer-2 {
+    top: 105px;
+    border-left-width: 130px;
+    border-right-width: 130px;
+    border-bottom-width: 185px;
+    border-bottom-color: #205533;
+}
+
+.tree-layer-3 {
+    top: 230px;
+    border-left-width: 185px;
+    border-right-width: 185px;
+    border-bottom-width: 180px;
+    border-bottom-color: #19482b;
+}
+
+.tree-layer-4 {
+    top: 355px;
+    border-left-width: 225px;
+    border-right-width: 225px;
+    border-bottom-width: 150px;
+    border-bottom-color: #123b24;
+}
+
+.tree-trunk {
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 65px;
+    height: 95px;
+    background: linear-gradient(90deg, #392116, #79502f, #3e2518);
+    border-radius: 5px;
+}
+
+/* AĞAÇ SÜSLERİ */
+
+.tree-ornaments {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+}
+
+.ornament {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #fff4ce, #d8b568 35%, #75501c);
+    box-shadow: 0 0 9px #f5d58b80, inset -3px -3px 5px #0005;
+}
+
+.ornament-1 { top: 55px; left: 45%; }
+.ornament-2 { top: 125px; left: 27%; }
+.ornament-3 { top: 145px; right: 27%; }
+.ornament-4 { top: 190px; left: 42%; }
+.ornament-5 { top: 225px; right: 17%; }
+.ornament-6 { top: 275px; left: 20%; }
+.ornament-7 { top: 305px; left: 47%; }
+.ornament-8 { top: 350px; right: 25%; }
+.ornament-9 { top: 395px; left: 30%; }
+.ornament-10 { top: 430px; right: 35%; }
+.ornament-11 { top: 455px; left: 47%; }
+.ornament-12 { top: 365px; left: 60%; }
+
+/* IŞIKLAR */
+
+.tree-lights {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, #ffe4a0 0 3px, transparent 5px),
+        radial-gradient(circle, #fff1c6 0 2px, transparent 5px);
+    background-size: 70px 85px, 90px 100px;
+    background-position: 10px 20px, 40px 50px;
+    filter: drop-shadow(0 0 6px #ffdc87);
+    animation: isikParilti 2s infinite alternate;
+}
+
+@keyframes isikParilti {
+    to {
+        opacity: .55;
+        filter: brightness(1.5);
+    }
+}
+
+/* HEDİYELER */
+
+.gift-section {
+    position: relative;
+    z-index: 4;
+    width: min(600px, 90vw);
+    min-height: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin-top: -15px;
+}
+
+.gift {
+    position: relative;
+    width: 100px;
+    height: 90px;
+    border-radius: 3px;
+    box-shadow: 0 12px 22px #0005;
+}
+
+.gift::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 17px;
+    height: 100%;
+    background: #e5c783;
+}
+
+.gift::after {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: -5px;
+    width: calc(100% + 10px);
+    height: 17px;
+    background: inherit;
+    filter: brightness(1.2);
+}
+
+.gift-ribbon {
+    position: absolute;
+    z-index: 2;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 38px;
+    height: 18px;
+    border: 5px solid #d9b76a;
+    border-radius: 50%;
+}
+
+.gift-one {
+    background: #a52b32;
+    height: 95px;
+    transform: rotate(-5deg);
+}
+
+.gift-two {
+    background: #d4ae5c;
+    height: 120px;
+    width: 115px;
+    margin-left: -12px;
+    transform: rotate(3deg);
+}
+
+.gift-three {
+    background: #17472e;
+    height: 105px;
+    margin-left: -12px;
+}
+
+.gift-four {
+    background: #a52b32;
+    height: 80px;
+    width: 85px;
+    margin-left: -10px;
+}
+
+.gift-five {
+    background: #c9a65d;
+    height: 90px;
+    width: 90px;
+    margin-left: -10px;
+}
+
+/* MÜZİK */
+
+.music-section {
+    width: min(440px, 90vw);
+    margin-top: 35px;
+    text-align: center;
+}
+
+.music-eyebrow {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--altin);
+    margin-bottom: 15px;
+}
+
+.music-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 20px;
+    border: 1px solid #d8b56855;
+    background: #f5eddf0d;
+    backdrop-filter: blur(12px);
+    border-radius: 5px;
+}
+
+.music-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #d8b56825;
+    color: var(--altin);
+    font-size: 22px;
+}
+
+.music-info {
+    flex: 1;
+    text-align: left;
+}
+
+.music-info h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.music-info p {
+    font-size: 9px;
+    color: #c5c8bc;
+    margin-top: 3px;
+}
+
+.music-button {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: var(--altin);
+    color: var(--orman);
+    cursor: pointer;
+    transition: .3s;
+}
+
+.music-button:hover {
+    transform: scale(1.1);
+}
+
+/* ALT YAZI */
+
+.page-footer {
+    margin-top: 40px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #f5eddf66;
+}
+
+/* MEKTUP */
+
+.letter-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #030d09e8;
+    backdrop-filter: blur(12px);
+    opacity: 0;
+    visibility: hidden;
+    transition: .4s;
+}
+
+.letter-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.letter-card {
+    position: relative;
+    width: min(530px, 100%);
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 55px 45px;
+    color: #3d382d;
+    background: #f2e9d9;
+    box-shadow: 0 30px 90px #0006;
+    border: 1px solid #d8b56880;
+    transform: translateY(25px) scale(.96);
+    transition: .5s;
+}
+
+.letter-overlay.active .letter-card {
+    transform: translateY(0) scale(1);
+}
+
+.close-letter {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    border: none;
+    background: none;
+    color: #615342;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.letter-eyebrow {
+    display: block;
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #92713d;
+}
+
+.letter-card h2 {
+    margin-top: 18px;
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 43px;
+    font-weight: 400;
+}
+
+.letter-divider {
+    text-align: center;
+    color: #ad8150;
+    margin: 15px 0;
+}
+
+.letter-date {
+    text-align: center;
+    font-size: 10px;
+    color: #92713d;
+    margin-bottom: 25px;
+}
+
+.letter-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.letter-signature {
+    display: block;
+    text-align: right;
+    font-family: 'Great Vibes', cursive;
+    font-size: 28px;
+    margin-top: 30px;
+    color: #8d6539;
+}
+
+/* MOBİL */
+
+@media (max-width: 760px) {
+    .christmas-page {
+        padding: 35px 12px;
+    }
+
+    .hero h1 {
+        font-size: 55px;
+    }
+
+    .christmas-scene {
+        min-height: 560px;
+        margin-top: 20px;
+    }
+
+    .tree-container {
+        width: 85vw;
+        max-width: 430px;
+        height: 490px;
+    }
+
+    .christmas-tree {
+        top: 50px;
+        transform: scale(.82);
+        transform-origin: top center;
+    }
+
+    .tree-star {
+        font-size: 48px;
+    }
+
+    .polaroid {
+        width: 125px;
+        padding: 7px 7px 14px;
+    }
+
+    .polaroid-left {
+        left: 0;
+        top: 5%;
+    }
+
+    .polaroid-right {
+        right: 0;
+        top: 5%;
+    }
+
+    .polaroid-caption {
+        font-size: 15px;
+    }
+
+    .gift-section {
+        min-height: 125px;
+        transform: scale(.8);
+        margin-top: -10px;
+    }
+
+    .music-section {
+        margin-top: 15px;
+    }
+
+    .letter-card {
+        padding: 45px 25px;
+    }
+
+    .letter-card h2 {
+        font-size: 35px;
+    }
+
+    .letter-text {
+        font-size: 17px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
