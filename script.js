@@ -1,27 +1,21 @@
 
-/* =================================
-   FOTOĞRAF VE MEKTUPLAR
-================================= */
+/* FOTOĞRAF VE MEKTUPLAR */
 
 const memories = {
     left: {
-        title: "Güzel bir anımız",
+        title: "İki Güzel Ay ❤️",
         date: "",
-        letter: `Sevgilim,
-
-Buraya ilk fotoğrafın mektubunu yaz.
-
-Sana söylemek istediğim her şeyi...`,
+        letter: `İki ay olmuş bile… Zamanın seninle nasıl geçtiğini bazen anlamıyorum. Kısa bir zaman gibi görünse de bu iki ayda hayatıma kattığın güzel şeyler benim için çok kıymetli oldu. Seninle gülmek, konuşmak, bazen hiçbir şey yapmadan vakit geçirmek bile güzel...`
     },
 
     right: {
-        title: "Bir başka güzel anımız",
+        title: "Nice Güzel Aylara ❤️",
         date: "",
-        letter: `Canım sevgilim,
+        letter: `Her şeyin hep güzel ve kolay olmasını beklemiyorum ama birbirimize iyi geldiğimiz, birbirimizi anlamaya çalıştığımız ve birlikte güzel anılar biriktirdiğimiz nice aylarımız olsun istiyorum.
 
-Buraya ikinci fotoğrafın mektubunu yaz.
+İyi ki yollarımız kesişmiş, iyi ki hayatımdasın. Daha birlikte yaşayacağımız çok güzel zamanlar olsun.
 
-İyi ki hayatımdasın.`,
+İyi ki sen. Seni seviyorum. ❤️`
     }
 };
 
@@ -34,7 +28,6 @@ const leftPhoto = document.getElementById("leftPhoto");
 const rightPhoto = document.getElementById("rightPhoto");
 const closeLetter = document.getElementById("closeLetter");
 
-
 function openLetter(memory) {
     letterTitle.textContent = memory.title;
     letterDate.textContent = memory.date;
@@ -45,7 +38,6 @@ function openLetter(memory) {
     overlay.setAttribute("aria-hidden", "false");
     closeLetter.focus();
 }
-
 
 function hideLetter() {
     overlay.classList.remove("active");
@@ -75,14 +67,12 @@ document.addEventListener("keydown", (event) => {
 });
 
 
-/* =================================
-   YOUTUBE ŞARKI BAĞLANTISI
-================================= */
+/* YOUTUBE ŞARKI */
 
 const song = {
-    title: "Bizim Şarkımız",
-    artist: "Buraya sanatçı adını yaz",
-    youtubeUrl: "https://www.youtube.com/watch?v=VIDEO_ID"
+    title: "Tesadüf Aşk",
+    artist: "Sertab Erener",
+    youtubeUrl: "https://youtu.be/oAlnrYoLMaI?si=d41GxltXfcp-EKpG"
 };
 
 document.getElementById("songTitle").textContent = song.title;
@@ -93,9 +83,7 @@ document.getElementById("playSong").addEventListener("click", () => {
 });
 
 
-/* =================================
-   KAR YAĞIŞI ANİMASYONU
-================================= */
+/* KAR YAĞIŞI */
 
 const canvas = document.getElementById("snow");
 const ctx = canvas.getContext("2d");
@@ -128,14 +116,7 @@ function drawSnow() {
 
     snowflakes.forEach((flake) => {
         ctx.beginPath();
-
-        ctx.arc(
-            flake.x,
-            flake.y,
-            flake.radius,
-            0,
-            Math.PI * 2
-        );
+        ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
 
         ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
         ctx.fill();
