@@ -670,3 +670,78 @@ body {
         transition-duration: .01ms !important;
     }
 }
+
+
+/* DAHA GERÇEKÇİ YILBAŞI AĞACI */
+
+.christmas-tree {
+    position: relative;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.25));
+}
+
+.tree-layer {
+    border-bottom-color: #174b32;
+    filter:
+        drop-shadow(0 5px 3px rgba(0, 0, 0, 0.25))
+        drop-shadow(0 -3px 5px rgba(77, 133, 85, 0.18));
+}
+
+.tree-layer-1 {
+    border-bottom-color: #28613e;
+}
+
+.tree-layer-2 {
+    border-bottom-color: #205638;
+}
+
+.tree-layer-3 {
+    border-bottom-color: #17472f;
+}
+
+.tree-layer-4 {
+    border-bottom-color: #103b28;
+}
+
+.tree-layer::after {
+    content: "";
+    position: absolute;
+    inset: 15% 10% 0;
+    background:
+        repeating-linear-gradient(
+            115deg,
+            transparent 0 9px,
+            rgba(125, 170, 112, 0.13) 10px 12px,
+            transparent 13px 20px
+        );
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+.tree-lights {
+    filter: drop-shadow(0 0 5px #ffd778);
+}
+
+.tree-ornaments span {
+    box-shadow:
+        inset -3px -4px 5px rgba(0, 0, 0, 0.25),
+        inset 2px 2px 4px rgba(255, 255, 255, 0.5),
+        0 0 9px rgba(255, 215, 120, 0.3);
+}
+
+.tree-star {
+    filter:
+        drop-shadow(0 0 8px #ffdf83)
+        drop-shadow(0 0 18px #ffd15c);
+    animation: yildiz-parlama 2s ease-in-out infinite alternate;
+}
+
+@keyframes yildiz-parlama {
+    from {
+        filter: drop-shadow(0 0 5px #ffdf83);
+    }
+    to {
+        filter:
+            drop-shadow(0 0 12px #ffdf83)
+            drop-shadow(0 0 24px #ffd15c);
+    }
+}
