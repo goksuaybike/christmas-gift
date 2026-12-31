@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#071b15">
+    <meta name="description" content="Birlikte biriktirdiğimiz güzel anılara...">
+
+    <title>Our Little Christmas ♡</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="background-glow"></div>
+    <canvas id="snow"></canvas>
+
+    <!-- Main Page -->
+    <main class="christmas-page" id="home">
+
+        <!-- Header -->
+        <header class="hero">
+            <span class="eyebrow">A LITTLE CHRISTMAS MAGIC</span>
+
+            <h1>
+                Our Little
+                <span>Christmas</span>
+            </h1>
+
+            <p class="hero-description">
+                Some moments are too beautiful to be forgotten.
+            </p>
+        </header>
+
+
+        <!-- Main Christmas Scene -->
+        <section class="christmas-scene" aria-label="Christmas tree and memories">
+
+            <!-- Left Polaroid -->
+            <button
+                class="polaroid polaroid-left"
+                id="leftPhoto"
+                type="button"
+                aria-label="İlk fotoğrafı ve mektubu aç"
+            >
+                <span class="photo-frame">
+                    <img
+                        src="images/photo-left.jpeg"
+                        alt="Birlikte çekilmiş özel bir anı"
+                    >
+                </span>
+
+                <span class="polaroid-caption">
+                    A moment to remember ♡
+                </span>
+            </button>
+
+
+            <!-- Right Polaroid -->
+            <button
+                class="polaroid polaroid-right"
+                id="rightPhoto"
+                type="button"
+                aria-label="İkinci fotoğrafı ve mektubu aç"
+            >
+                <span class="photo-frame">
+                    <img
+                        src="images/photo-right.jpeg"
+                        alt="Birlikte çekilmiş özel bir anı"
+                    >
+                </span>
+
+                <span class="polaroid-caption">
+                    Forever in my heart ♡
+                </span>
+            </button>
+
+
+            <!-- Christmas Tree -->
+            <div class="tree-container">
+
+                <div class="tree-light-glow"></div>
+
+                <div class="tree-star">
+                    ★
+                </div>
+
+                <div class="christmas-tree">
+
+                    <div class="tree-layer tree-layer-1"></div>
+                    <div class="tree-layer tree-layer-2"></div>
+                    <div class="tree-layer tree-layer-3"></div>
+                    <div class="tree-layer tree-layer-4"></div>
+
+                    <div class="tree-lights"></div>
+
+                    <div class="tree-ornaments">
+                        <span class="ornament ornament-1"></span>
+                        <span class="ornament ornament-2"></span>
+                        <span class="ornament ornament-3"></span>
+                        <span class="ornament ornament-4"></span>
+                        <span class="ornament ornament-5"></span>
+                        <span class="ornament ornament-6"></span>
+                        <span class="ornament ornament-7"></span>
+                        <span class="ornament ornament-8"></span>
+                        <span class="ornament ornament-9"></span>
+                        <span class="ornament ornament-10"></span>
+                        <span class="ornament ornament-11"></span>
+                        <span class="ornament ornament-12"></span>
+                    </div>
+
+                </div>
+
+                <div class="tree-trunk"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Gifts -->
+        <section class="gift-section" aria-label="Christmas presents">
+
+            <div class="gift gift-one">
+                <span class="gift-ribbon"></span>
+            </div>
+
+            <div class="gift gift-two">
+                <span class="gift-ribbon"></span>
+            </div>
+
+            <div class="gift gift-three">
+                <span class="gift-ribbon"></span>
+            </div>
+
+            <div class="gift gift-four">
+                <span class="gift-ribbon"></span>
+            </div>
+
+            <div class="gift gift-five">
+                <span class="gift-ribbon"></span>
+            </div>
+
+        </section>
+
+
+        <!-- Music Player -->
+        <section class="music-section">
+
+            <span class="music-eyebrow">
+                OUR LITTLE SOUNDTRACK
+            </span>
+
+            <div class="music-card">
+
+                <div class="music-icon">
+                    ♫
+                </div>
+
+                <div class="music-info">
+                    <h2 id="songTitle">Our Song</h2>
+                    <p id="artistName">A song that reminds me of you</p>
+                </div>
+
+                <button
+                    class="music-button"
+                    id="playSong"
+                    type="button"
+                    aria-label="Şarkıyı YouTube'da aç"
+                >
+                    ▶
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <footer class="page-footer">
+            MADE WITH LOVE ♡
+        </footer>
+
+    </main>
+
+
+    <!-- Letter Modal -->
+    <section
+        class="letter-overlay"
+        id="letterOverlay"
+        aria-hidden="true"
+    >
+
+        <div
+            class="letter-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="letterTitle"
+        >
+
+            <button
+                class="close-letter"
+                id="closeLetter"
+                type="button"
+                aria-label="Mektubu kapat"
+            >
+                ×
+            </button>
+
+            <span class="letter-eyebrow">
+                A LETTER FOR YOU
+            </span>
+
+            <h2 id="letterTitle">To my favorite person</h2>
+
+            <div class="letter-divider">♡</div>
+
+            <p id="letterDate" class="letter-date"></p>
+
+            <div id="letterText" class="letter-text"></div>
+
+            <span class="letter-signature">
+                With love, always.
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html> 
