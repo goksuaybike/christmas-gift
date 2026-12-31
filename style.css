@@ -745,3 +745,326 @@ body {
             drop-shadow(0 0 24px #ffd15c);
     }
 }
+
+/* YILBAŞI HEDİYELERİ */
+
+.gift-section {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 25px 10px;
+}
+
+.gift {
+    position: relative;
+    border-radius: 3px;
+    background: linear-gradient(135deg, #a52f38, #6f1825);
+    box-shadow:
+        0 8px 15px rgba(0, 0, 0, 0.3),
+        inset 3px 0 8px rgba(255, 255, 255, 0.12);
+    transition: transform 0.3s ease;
+}
+
+.gift:nth-child(2) {
+    background: linear-gradient(135deg, #d5ae62, #987039);
+}
+
+.gift:nth-child(3) {
+    background: linear-gradient(135deg, #245b43, #123a2a);
+}
+
+.gift:nth-child(4) {
+    background: linear-gradient(135deg, #a52f38, #701c28);
+}
+
+.gift:nth-child(5) {
+    background: linear-gradient(135deg, #d5ae62, #987039);
+}
+
+.gift::before {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 220, 145, 0.85);
+}
+
+.gift::after {
+    content: "🎀";
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 23px;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+}
+
+.gift:hover {
+    transform: translateY(-8px) rotate(-2deg);
+}
+
+/* POLAROID FOTOĞRAFLAR */
+
+.polaroid {
+    background: #fffaf0;
+    padding: 12px 12px 35px;
+    border: none;
+    box-shadow:
+        0 12px 25px rgba(0, 0, 0, 0.25),
+        0 3px 8px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(8%) contrast(1.04);
+}
+
+.polaroid-left {
+    transform: rotate(-8deg);
+}
+
+.polaroid-right {
+    transform: rotate(7deg);
+}
+
+.polaroid-left:hover {
+    transform: rotate(-3deg) translateY(-10px) scale(1.04);
+}
+
+.polaroid-right:hover {
+    transform: rotate(3deg) translateY(-10px) scale(1.04);
+}
+
+.polaroid:hover {
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.35);
+    z-index: 5;
+}
+
+
+/* MEKTUP AÇILIŞ ANİMASYONU */
+
+.letter-overlay {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.letter-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.letter-card {
+    transform: translateY(25px) scale(0.96);
+    opacity: 0;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.letter-overlay.active .letter-card {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+.letter-card {
+    background: #fffaf0;
+    color: #493b32;
+    border: 1px solid rgba(180, 145, 90, 0.35);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.letter-text {
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+/* MOBİL UYUMLULUK */
+
+@media (max-width: 768px) {
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+        padding: 0 15px;
+    }
+
+    .christmas-scene {
+        gap: 15px;
+        padding: 20px 10px;
+    }
+
+    .polaroid {
+        width: 125px;
+        padding: 8px 8px 25px;
+    }
+
+    .polaroid img {
+        height: 125px;
+    }
+
+    .tree-container {
+        transform: scale(0.85);
+        transform-origin: center top;
+        margin-bottom: -35px;
+    }
+
+    .gift-section {
+        gap: 10px;
+        padding-top: 10px;
+    }
+
+    .music-card {
+        width: calc(100% - 30px);
+        margin: 0 auto;
+    }
+
+    .letter-card {
+        width: calc(100% - 30px);
+        max-height: 85vh;
+        overflow-y: auto;
+        padding: 25px 20px;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .polaroid {
+        width: 105px;
+    }
+
+    .polaroid img {
+        height: 105px;
+    }
+
+    .tree-container {
+        transform: scale(0.75);
+        margin-bottom: -65px;
+    }
+
+}
+
+/* ROMANTİK MÜZİK OYNATICI */
+
+.music-section {
+    padding: 55px 20px 70px;
+    text-align: center;
+}
+
+.music-eyebrow {
+    color: #d6b878;
+    letter-spacing: 4px;
+    font-size: 10px;
+    margin-bottom: 20px;
+}
+
+.music-card {
+    position: relative;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    text-align: left;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.10),
+        rgba(255, 255, 255, 0.035)
+    );
+    border: 1px solid rgba(218, 184, 120, 0.35);
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(12px);
+}
+
+.music-card::before {
+    content: "♫";
+    position: absolute;
+    right: 18px;
+    top: 10px;
+    font-size: 25px;
+    color: rgba(218, 184, 120, 0.2);
+}
+
+.music-disc {
+    width: 82px;
+    height: 82px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #d5b477 0 8%, #292929 9% 15%, transparent 16%),
+        repeating-radial-gradient(
+            circle,
+            #171717 0 3px,
+            #292929 4px 5px
+        );
+    border: 3px solid #b99a60;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
+}
+
+.music-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.music-info #songTitle {
+    color: #f5e8ce;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.music-info #artistName {
+    color: #c5b99f;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+#playSong {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border: 1px solid #d5b477;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d8bd82, #a98243);
+    color: #1b2d22;
+    font-size: 18px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#playSong:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(216, 189, 130, 0.4);
+}
+
+@media (max-width: 480px) {
+    .music-card {
+        padding: 20px 16px;
+        gap: 14px;
+    }
+
+    .music-disc {
+        width: 65px;
+        height: 65px;
+    }
+
+    .music-info #songTitle {
+        font-size: 21px;
+    }
+}
