@@ -1,245 +1,90 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="theme-color" content="#071b15">
     <meta name="description" content="Birlikte biriktirdiğimiz güzel anılara...">
-
     <title>Mutlu Yıllar. ♡</title>
-
-    <!-- Google Fonts -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d8b568' d='M16 2l4 9 10 1-7.500 7 2 10-8.500-5-8.500 5 2-10L2 12l10-1z'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <!-- CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+    <canvas id="snow" aria-hidden="true"></canvas>
 
-    <!-- Background -->
-    <div class="background-glow"></div>
-    <canvas id="snow"></canvas>
-
-    <!-- Main Page -->
-    <main class="christmas-page" id="home">
-
-        <!-- Header -->
+    <main class="christmas-page">
         <header class="hero">
-            <span class="eyebrow">A LITTLE CHRISTMAS MAGIC</span>
-
-            <h1>
-                Our Little
-                <span>Christmas</span>
-            </h1>
-
-            <p class="hero-description">
-                Some moments are too beautiful to be forgotten.
-            </p>
+            <p class="eyebrow">Küçük bir yılbaşı büyüsü</p>
+            <h1>Bizim Küçük <span>Yılbaşımız</span></h1>
+            <p class="hero-description">Bazı anlar unutulmayacak kadar güzel.</p>
+            <p class="hint">Mektubunu okumak için bir fotoğrafa dokun</p>
         </header>
 
-
-        <!-- Main Christmas Scene -->
-        <section class="christmas-scene" aria-label="Christmas tree and memories">
-
-            <!-- Left Polaroid -->
-            <button
-                class="polaroid polaroid-left"
-                id="leftPhoto"
-                type="button"
-                aria-label="İlk fotoğrafı ve mektubu aç"
-            >
+        <section class="christmas-scene" aria-label="Yılbaşı ağacı ve anılar">
+            <button class="polaroid polaroid-left" id="leftPhoto" type="button" aria-haspopup="dialog" aria-label="İlk fotoğrafın mektubunu aç">
                 <span class="photo-frame">
-                    <img
-                        src="images/photo-left.jpeg"
-                        alt="Birlikte çekilmiş özel bir anı"
-                    >
+                    <img src="photo-left.jpeg" alt="Birlikte çekilmiş bir özçekim" width="2316" height="3088">
                 </span>
-
-                <span class="polaroid-caption">
-                    A moment to remember ♡
-                </span>
+                <span class="polaroid-caption">Unutulmaz bir an ♡</span>
             </button>
 
+            <div class="tree-stage" aria-hidden="true">
+                <canvas id="tree" class="tree-canvas"></canvas>
+                <div class="tree-lights" id="treeLights"></div>
+                <svg class="tree-star" viewBox="0 0 100 100">
+                    <defs>
+                        <radialGradient id="starFill" cx="45%" cy="40%" r="65%">
+                            <stop offset="0" stop-color="#fffbe8"/>
+                            <stop offset=".55" stop-color="#f4d68a"/>
+                            <stop offset="1" stop-color="#b98d3e"/>
+                        </radialGradient>
+                    </defs>
+                    <path fill="url(#starFill)" d="M50 3 61 36 96 37 68 58 78 92 50 72 22 92 32 58 4 37 39 36Z"/>
+                </svg>
+                <svg class="gifts" id="gifts" viewBox="0 0 600 760"></svg>
+            </div>
 
-            <!-- Right Polaroid -->
-            <button
-                class="polaroid polaroid-right"
-                id="rightPhoto"
-                type="button"
-                aria-label="İkinci fotoğrafı ve mektubu aç"
-            >
+            <button class="polaroid polaroid-right" id="rightPhoto" type="button" aria-haspopup="dialog" aria-label="İkinci fotoğrafın mektubunu aç">
                 <span class="photo-frame">
-                    <img
-                        src="images/photo-right.jpeg"
-                        alt="Birlikte çekilmiş özel bir anı"
-                    >
+                    <img src="photo-right.jpeg" alt="Sahilde bir aynanın yansımasında birlikte poz verdiğimiz an" width="3024" height="4032">
                 </span>
-
-                <span class="polaroid-caption">
-                    Forever in my heart ♡
-                </span>
+                <span class="polaroid-caption">Hep kalbimde ♡</span>
             </button>
-
-
-            <!-- Christmas Tree -->
-            <div class="tree-container">
-
-                <div class="tree-light-glow"></div>
-
-                <div class="tree-star">
-                    ★
-                </div>
-
-                <div class="christmas-tree">
-
-                    <div class="tree-layer tree-layer-1"></div>
-                    <div class="tree-layer tree-layer-2"></div>
-                    <div class="tree-layer tree-layer-3"></div>
-                    <div class="tree-layer tree-layer-4"></div>
-
-                    <div class="tree-lights"></div>
-
-                    <div class="tree-ornaments">
-                        <span class="ornament ornament-1"></span>
-                        <span class="ornament ornament-2"></span>
-                        <span class="ornament ornament-3"></span>
-                        <span class="ornament ornament-4"></span>
-                        <span class="ornament ornament-5"></span>
-                        <span class="ornament ornament-6"></span>
-                        <span class="ornament ornament-7"></span>
-                        <span class="ornament ornament-8"></span>
-                        <span class="ornament ornament-9"></span>
-                        <span class="ornament ornament-10"></span>
-                        <span class="ornament ornament-11"></span>
-                        <span class="ornament ornament-12"></span>
-                    </div>
-
-                </div>
-
-                <div class="tree-trunk"></div>
-
-            </div>
-
         </section>
 
-
-        <!-- Gifts -->
-        <section class="gift-section" aria-label="Christmas presents">
-
-            <div class="gift gift-one">
-                <span class="gift-ribbon"></span>
-            </div>
-
-            <div class="gift gift-two">
-                <span class="gift-ribbon"></span>
-            </div>
-
-            <div class="gift gift-three">
-                <span class="gift-ribbon"></span>
-            </div>
-
-            <div class="gift gift-four">
-                <span class="gift-ribbon"></span>
-            </div>
-
-            <div class="gift gift-five">
-                <span class="gift-ribbon"></span>
-            </div>
-
-        </section>
-
-
-        <!-- Music Player -->
-        <section class="music-section">
-
-            <span class="music-eyebrow">
-                OUR LITTLE SOUNDTRACK
-            </span>
-
+        <section class="music-section" aria-labelledby="musicHeading">
+            <h2 class="eyebrow" id="musicHeading">Bizim şarkımız</h2>
             <div class="music-card">
-                
-                <div class="music-disc"></div>
-                <div class="music-icon">
-                    ♫
-                </div>
-
+                <div class="music-disc" aria-hidden="true"></div>
                 <div class="music-info">
-                    <h2 id="songTitle">Our Song</h2>
-                    <p id="artistName">A song that reminds me of you</p>
+                    <p class="song-title" id="songTitle">Tesadüf Aşk</p>
+                    <p class="artist-name" id="artistName">Sertab Erener</p>
                 </div>
-
-                <button
-                    class="music-button"
-                    id="playSong"
-                    type="button"
-                    aria-label="Şarkıyı YouTube'da aç"
-                >
-                    <button id="playSong" aria-label="Şarkıyı YouTube'da aç">▶</button>
-
+                <a class="music-button" id="playSong" href="https://youtu.be/oAlnrYoLMaI?si=d41GxltXfcp-EKpG" target="_blank" rel="noopener noreferrer" aria-label="Tesadüf Aşk şarkısını YouTube'da yeni sekmede aç">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+                </a>
             </div>
-
         </section>
 
-
-        <footer class="page-footer">
-            MADE WITH LOVE ♡
-        </footer>
-
+        <footer class="page-footer">Sevgiyle hazırlandı ♡</footer>
     </main>
 
-
-    <!-- Letter Modal -->
-    <section
-        class="letter-overlay"
-        id="letterOverlay"
-        aria-hidden="true"
-    >
-
-        <div
-            class="letter-card"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="letterTitle"
-        >
-
-            <button
-                class="close-letter"
-                id="closeLetter"
-                type="button"
-                aria-label="Mektubu kapat"
-            >
-                ×
-            </button>
-
-            <span class="letter-eyebrow">
-                A LETTER FOR YOU
-            </span>
-
-            <h2 id="letterTitle">To my favorite person</h2>
-
-            <div class="letter-divider">♡</div>
-
-            <p id="letterDate" class="letter-date"></p>
-
+    <dialog class="letter-dialog" id="letterDialog" aria-labelledby="letterTitle">
+        <article class="letter-card">
+            <button class="close-letter" id="closeLetter" type="button" aria-label="Mektubu kapat">×</button>
+            <p class="letter-eyebrow">Sana bir mektup</p>
+            <h2 id="letterTitle"></h2>
+            <div class="letter-divider" aria-hidden="true">♡</div>
+            <p id="letterDate" class="letter-date" hidden></p>
             <div id="letterText" class="letter-text"></div>
+            <p class="letter-signature">Sevgiyle, daima.</p>
+        </article>
+    </dialog>
 
-            <span class="letter-signature">
-                With love, always.
-            </span>
-
-        </div>
-
-    </section>
-
-
-    <!-- JavaScript -->
+    <noscript><p class="noscript">Ağacı ve mektupları görmek için JavaScript'i açman gerekiyor.</p></noscript>
     <script src="script.js"></script>
-
 </body>
-</html> 
+</html>
